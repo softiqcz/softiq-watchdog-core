@@ -9,6 +9,7 @@ import cz.softiq.core.email.CoreReportingRepository;
 import cz.softiq.service.softiq.model.projection.ReportEmailProjection;
 import cz.softiq.service.softiq.repository.TestReportRepository;
 import cz.softiq.service.watchdog.repository.ReportingRepository;
+import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -20,7 +21,11 @@ public class ReportingPersistenceComponentTest {
   private ReportingPersistenceComponent component(
       ReportingRepository reads, CoreReportingRepository writes) {
     return new ReportingPersistenceComponent(
-        writes, reads, mock(TestReportRepository.class), mock(CoreLogRepository.class));
+        writes,
+        reads,
+        mock(TestReportRepository.class),
+        mock(CoreLogRepository.class),
+        mock(EntityManager.class));
   }
 
   @Test

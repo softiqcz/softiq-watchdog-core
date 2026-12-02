@@ -13,6 +13,7 @@ import cz.softiq.service.softiq.repository.TestReportRepository;
 import cz.softiq.service.watchdog.entity.WatchDogEntity;
 import cz.softiq.service.watchdog.model.builder.WatchDogReportBuilder;
 import cz.softiq.service.watchdog.repository.ReportingRepository;
+import jakarta.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +29,7 @@ class ReportingPersistenceComponent implements IWatchDogPersistenceService {
   private final ReportingRepository reportReadRepository;
   private final TestReportRepository testReportRepository;
   private final CoreLogRepository logRepository;
+  private final EntityManager entityManager;
 
   private static final String SCRAPER_SUBJECT = "Hlídací pes na nemovitosti";
   private static final String INFO_EMAIL = "info@softiq.cz";
@@ -115,19 +117,25 @@ class ReportingPersistenceComponent implements IWatchDogPersistenceService {
   }
 
   public void deleteAllLogs() {
-    logRepository.deleteAll();
+    entityManager.createQuery("delete from CoreLogEntity").executeUpdate();
   }
 
   public void deleteAllReports() {
-    reportingRepository.deleteAll();
+    entityManager.createQuery("delete from CoreReportingEntity").executeUpdate();
   }
 
   public void deleteReportsBySubject(String subject) {
-    reportingRepository.deleteAllBySubject(subject);
+    entityManager
+        .createQuery("delete from CoreReportingEntity report where report.subject = :subject")
+        .setParameter("subject", subject)
+        .executeUpdate();
   }
 
   public void deleteReportsByRecipient(String email) {
-    reportingRepository.deleteAllByEmailTo(email);
+    entityManager
+        .createQuery("delete from CoreReportingEntity report where report.emailTo = :email")
+        .setParameter("email", email)
+        .executeUpdate();
   }
 
   public Iterable<CoreLogEntity> getAllLogs() {

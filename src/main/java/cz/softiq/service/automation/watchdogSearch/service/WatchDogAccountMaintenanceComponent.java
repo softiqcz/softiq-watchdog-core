@@ -93,9 +93,7 @@ class WatchDogAccountMaintenanceComponent
   }
 
   public void deleteOldChildWatchDogResults() {
-    watchDogManagementComponent
-        .getAllWatchDogChildren()
-        .forEach(watchDogManagementComponent::deleteOldResults);
+    watchDogRepository.findAll().forEach(watchDogManagementComponent::deleteOldResults);
   }
 
   public void checkRecurringPayments() {

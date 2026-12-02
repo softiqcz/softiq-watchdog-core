@@ -340,7 +340,7 @@
                             <!-- Value -->
                             <td style="padding:12px 12px 12px 0; font-family:Arial,serif; font-size:0.82rem; color:#1B4242; font-weight:600">
                                 <span th:if="${ws.summary.currentMonthAveragePricePerSquareMeter != null}"
-                                      th:text="${#numbers.formatInteger(summary.currentMonthAveragePricePerSquareMeter, 0, 'WHITESPACE') + ' Kč'}">
+                                      th:text="${#numbers.formatInteger(ws.summary.currentMonthAveragePricePerSquareMeter, 0, 'WHITESPACE') + ' Kč'}">
                                     68 500 Kč
                                 </span>
                                 <span th:if="${ws.summary.currentMonthAveragePricePerSquareMeter == null}"
@@ -354,11 +354,11 @@
                                 style="padding:12px 16px 12px 0; text-align:right">
                                 <span th:if="${ws.summary.pricePerSquareMeterTrend == 'up'}"
                                       style="display:inline-block; padding:4px 8px; background:#e8f5ed; color:#4F8067; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
-                                    ↑ <span th:text="${#numbers.formatDecimal(summary.pricePerSquareMeterChangePercent, 0, 1)}">5.2</span>%
+                                    ↑ <span th:text="${#numbers.formatDecimal(ws.summary.pricePerSquareMeterChangePercent, 0, 1)}">5.2</span>%
                                 </span>
                                 <span th:if="${ws.summary.pricePerSquareMeterTrend == 'down'}"
                                       style="display:inline-block; padding:4px 8px; background:#fdeaec; color:#B64F4F; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
-                                    ↓ <span th:text="${#numbers.formatDecimal(summary.pricePerSquareMeterChangePercent.abs(), 0, 1)}">3.8</span>%
+                                    ↓ <span th:text="${#numbers.formatDecimal(ws.summary.pricePerSquareMeterChangePercent.abs(), 0, 1)}">3.8</span>%
                                 </span>
                                 <span th:if="${ws.summary.pricePerSquareMeterTrend == 'stable'}"
                                       style="display:inline-block; padding:4px 8px; background:#e8eeec; color:#697875; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
@@ -393,7 +393,7 @@
                             <!-- Value -->
                             <td style="padding:12px 12px 12px 0; font-family:Arial,serif; font-size:0.82rem; color:#1B4242; font-weight:600">
                                 <span th:if="${ws.summary.currentMonthAveragePrice != null}"
-                                      th:text="${#numbers.formatInteger(summary.currentMonthAveragePrice, 0, 'WHITESPACE') + ' Kč'}">
+                                      th:text="${#numbers.formatInteger(ws.summary.currentMonthAveragePrice, 0, 'WHITESPACE') + ' Kč'}">
                                     3 850 000 Kč
                                 </span>
                                 <span th:if="${ws.summary.currentMonthAveragePrice == null}"
@@ -407,11 +407,11 @@
                                 style="padding:12px 16px 12px 0; text-align:right">
                                 <span th:if="${ws.summary.priceTrend == 'up'}"
                                       style="display:inline-block; padding:4px 8px; background:#e8f5ed; color:#4F8067; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
-                                    ↑ <span th:text="${#numbers.formatDecimal(summary.priceChangePercent, 0, 1)}">4.5</span>%
+                                    ↑ <span th:text="${#numbers.formatDecimal(ws.summary.priceChangePercent, 0, 1)}">4.5</span>%
                                 </span>
                                 <span th:if="${ws.summary.priceTrend == 'down'}"
                                       style="display:inline-block; padding:4px 8px; background:#fdeaec; color:#B64F4F; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
-                                    ↓ <span th:text="${#numbers.formatDecimal(summary.priceChangePercent.abs(), 0, 1)}">2.3</span>%
+                                    ↓ <span th:text="${#numbers.formatDecimal(ws.summary.priceChangePercent.abs(), 0, 1)}">2.3</span>%
                                 </span>
                                 <span th:if="${ws.summary.priceTrend == 'stable'}"
                                       style="display:inline-block; padding:4px 8px; background:#e8eeec; color:#697875; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
@@ -446,7 +446,7 @@
                             <!-- Value -->
                             <td style="padding:12px 12px 12px 0; font-family:Arial,serif; font-size:0.82rem; color:#1B4242; font-weight:600">
                                 <span th:if="${ws.summary.currentMonthAverageSquareMeters != null}"
-                                      th:text="${#numbers.formatDecimal(summary.currentMonthAverageSquareMeters, 0, 1) + ' m²'}">
+                                      th:text="${#numbers.formatDecimal(ws.summary.currentMonthAverageSquareMeters, 0, 1) + ' m²'}">
                                     56.5 m²
                                 </span>
                                 <span th:if="${ws.summary.currentMonthAverageSquareMeters == null}"
@@ -460,11 +460,11 @@
                                 style="padding:12px 16px 12px 0; text-align:right">
                                 <span th:if="${ws.summary.sizeTrend == 'up'}"
                                       style="display:inline-block; padding:4px 8px; background:#e8f5ed; color:#4F8067; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
-                                    ↑ <span th:text="${#numbers.formatDecimal(summary.sizeChangePercent, 0, 1)}">3.2</span>%
+                                    ↑ <span th:text="${#numbers.formatDecimal(ws.summary.sizeChangePercent, 0, 1)}">3.2</span>%
                                 </span>
                                 <span th:if="${ws.summary.sizeTrend == 'down'}"
                                       style="display:inline-block; padding:4px 8px; background:#fdeaec; color:#B64F4F; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">
-                                    ↓ <span th:text="${#numbers.formatDecimal(summary.sizeChangePercent.abs(), 0, 1)}">1.8</span>%
+                                    ↓ <span th:text="${#numbers.formatDecimal(ws.summary.sizeChangePercent.abs(), 0, 1)}">1.8</span>%
                                 </span>
                                 <span th:if="${ws.summary.sizeTrend == 'stable'}"
                                       style="display:inline-block; padding:4px 8px; background:#e8eeec; color:#697875; font-size:0.7rem; font-weight:600; border-radius:6px; white-space:nowrap">

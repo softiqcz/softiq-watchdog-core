@@ -21,6 +21,7 @@ public interface IWatchDogMaintenanceService extends IBeanProvider, IBaseService
     getWatchDogMaintenanceService().disableExpiredAccounts();
   }
 
+  // Historical name retained for callers; retention applies to all watchdogs.
   default void deleteOldWatchdogChildrenEstates() {
     getWatchDogMaintenanceService().deleteOldChildWatchDogResults();
   }

@@ -5,7 +5,7 @@ plugins {
     id 'com.diffplug.spotless' version '6.20.0'
 }
 group = 'cz.softiq.watchdog'
-version = '1.0.1'
+version = '1.0.2'
 dependencyManagement { imports { mavenBom 'org.springframework.boot:spring-boot-dependencies:3.5.3' } }
 java { toolchain { languageVersion = JavaLanguageVersion.of(24) } }
 tasks.withType(JavaCompile).configureEach {
@@ -37,6 +37,7 @@ dependencies {
     api 'com.openhtmltopdf:openhtmltopdf-pdfbox:1.0.10'
     annotationProcessor 'org.projectlombok:lombok:1.18.40'
     testImplementation 'org.mockito:mockito-core'
+    testRuntimeOnly 'com.h2database:h2'
 }
 java { withSourcesJar() }
 test { useTestNG() }
